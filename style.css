@@ -1,0 +1,1043 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 20px 70px;
+    color: #2f2340;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+
+    background:
+        radial-gradient(circle at 12% 15%, rgba(255, 163, 213, 0.42), transparent 24%),
+        radial-gradient(circle at 88% 10%, rgba(147, 181, 255, 0.38), transparent 25%),
+        radial-gradient(circle at 80% 85%, rgba(255, 214, 143, 0.38), transparent 25%),
+        linear-gradient(135deg, #f8efff, #fff4ed);
+}
+
+body::before {
+    content: "✦  ✧  ⋆  ✦  ☾  ⋆  ✧";
+    position: fixed;
+    top: 18px;
+    left: 25px;
+    font-size: 1.1rem;
+    letter-spacing: 14px;
+    color: rgba(114, 79, 150, 0.35);
+    pointer-events: none;
+}
+
+body::after {
+    content: "⋆  ✧  ✦  ⋆  ☼  ✧";
+    position: fixed;
+    bottom: 18px;
+    right: 24px;
+    font-size: 1rem;
+    letter-spacing: 12px;
+    color: rgba(195, 92, 146, 0.30);
+    pointer-events: none;
+}
+
+.quest-app {
+    width: min(760px, 100%);
+    margin: 0 auto;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 7px 14px;
+
+    border: 2px solid #342642;
+    border-radius: 999px;
+
+    background: #fff8ec;
+
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    box-shadow: 3px 3px 0 #e6abd3;
+    transform: rotate(-1deg);
+}
+
+.hero h1 {
+    margin: 0;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(4.7rem, 11vw, 7.8rem);
+    line-height: 0.9;
+    letter-spacing: -6px;
+
+    color: #2c203c;
+
+    text-shadow:
+        3px 3px 0 #fff8ec,
+        7px 7px 0 #ceb9f4;
+}
+
+.tagline {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 5px 16px;
+
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    font-style: italic;
+
+    background: #fff2be;
+    border: 1px solid #a87d6d;
+    transform: rotate(-1deg);
+}
+
+.quest-form {
+    position: relative;
+
+    padding: 36px 34px;
+
+    border: 2px solid #342642;
+    border-radius: 18px;
+
+    background: #fffaf0;
+
+    box-shadow:
+        8px 8px 0 #d7c3ed,
+        14px 14px 0 rgba(52, 38, 66, 0.08);
+}
+
+.quest-form::before {
+    content: "QUEST BOARD";
+    position: absolute;
+    top: -16px;
+    left: 24px;
+
+    padding: 6px 14px;
+
+    background: #f4a8ce;
+    border: 2px solid #342642;
+    border-radius: 6px;
+
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+
+    transform: rotate(-2deg);
+}
+
+.quest-form::after {
+    content: "✦";
+    position: absolute;
+    right: -15px;
+    bottom: -18px;
+
+    font-size: 2.3rem;
+    color: #ce6da5;
+
+    transform: rotate(15deg);
+}
+
+.question {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed rgba(52, 38, 66, 0.25);
+}
+
+.question:last-of-type {
+    border-bottom: none;
+}
+
+.question label {
+    display: block;
+    margin-bottom: 9px;
+
+    font-size: 0.82rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    color: #4b365e;
+}
+
+select {
+    width: 100%;
+    padding: 15px 17px;
+
+    border: 2px solid #3c2c4e;
+    border-radius: 10px;
+
+    background: #fffdf8;
+    color: #2f2340;
+
+    font-family: inherit;
+    font-size: 1rem;
+
+    box-shadow: 3px 3px 0 #e8d7f6;
+
+    cursor: pointer;
+}
+
+select:hover {
+    transform: translateY(-1px);
+    box-shadow: 5px 5px 0 #e8d7f6;
+}
+
+select:focus {
+    outline: 3px solid rgba(203, 135, 207, 0.22);
+    outline-offset: 2px;
+}
+
+#findQuest {
+    width: 100%;
+    margin-top: 8px;
+    padding: 18px;
+
+    border: 2px solid #2f2340;
+    border-radius: 8px;
+
+    background: #2f2340;
+    color: #fff8ef;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+
+    box-shadow:
+        5px 5px 0 #f0a8d2,
+        9px 9px 0 #cfbff5;
+
+    cursor: pointer;
+}
+
+#findQuest:hover {
+    transform: translate(-2px, -2px);
+    box-shadow:
+        8px 8px 0 #f0a8d2,
+        12px 12px 0 #cfbff5;
+}
+
+#questResult {
+    position: relative;
+    margin-top: 42px;
+    padding: 34px;
+
+    border: 2px dashed #342642;
+    border-radius: 14px;
+
+    background: #fff2c9;
+
+    box-shadow:
+        8px 8px 0 #ddb9e8,
+        13px 13px 0 rgba(52, 38, 66, 0.08);
+
+    animation: questReveal 0.4s ease;
+}
+
+#questResult::before {
+    content: "PLOT DEVICE";
+    position: absolute;
+    top: 20px;
+    right: -20px;
+
+    padding: 6px 12px;
+
+    background: #ee8fbd;
+    border: 2px solid #342642;
+
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    transform: rotate(6deg);
+}
+
+.unlock-label {
+    margin: 0 0 18px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #9a467a;
+}
+
+#questTitle {
+    margin: 0 0 24px;
+
+    font-family: Georgia, serif;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    line-height: 1;
+
+    color: #2f2340;
+
+    text-shadow: 3px 3px 0 rgba(255,255,255,0.65);
+}
+
+.mission-label,
+.sidequest-label {
+    margin: 24px 0 7px;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #8a557b;
+}
+
+#questDescription,
+#questComment {
+    margin-top: 0;
+    font-size: 1.04rem;
+    line-height: 1.6;
+}
+
+#questComment {
+    padding: 12px 15px;
+
+    background: #f7dff0;
+    border-left: 4px solid #be689b;
+
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+#questTags {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 11px;
+
+    border: 1px solid #6a506f;
+    border-radius: 5px;
+
+    background: #fffaf3;
+
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.quest-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+#acceptQuest,
+#rerollQuest {
+    flex: 1;
+    padding: 14px;
+
+    border: 2px solid #342642;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-weight: 900;
+
+    cursor: pointer;
+}
+
+#acceptQuest {
+    background: #342642;
+    color: white;
+
+    box-shadow: 4px 4px 0 #eda2cd;
+}
+
+#rerollQuest {
+    background: #fff8ef;
+    color: #342642;
+
+    box-shadow: 4px 4px 0 #d7c3ed;
+}
+
+#acceptQuest:hover,
+#rerollQuest:hover {
+    transform: translateY(-2px);
+}
+
+@keyframes questReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px) rotate(-1deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 30px 14px 55px;
+    }
+
+    .hero h1 {
+        letter-spacing: -4px;
+    }
+
+    .quest-form,
+    #questResult {
+        padding: 26px 20px;
+    }
+
+    .quest-actions {
+        flex-direction: column;
+    }
+}
+/* =========================================
+   SIDEQUEST — MORE WHIMSICAL OVERRIDES
+   ========================================= */
+
+
+/* Give the whole page more personality */
+body {
+    background:
+        radial-gradient(circle at 12% 12%, rgba(229, 169, 255, 0.48), transparent 23%),
+        radial-gradient(circle at 88% 18%, rgba(157, 177, 255, 0.42), transparent 25%),
+        radial-gradient(circle at 78% 86%, rgba(255, 188, 224, 0.42), transparent 25%),
+        #f5efff;
+
+    background-attachment: fixed;
+}
+
+
+/* Little floating doodles around the page */
+body::before {
+    content: "✦        ☾        ⋆        ✧        ★        ⋆        ✦";
+    position: fixed;
+    top: 25px;
+    left: 4%;
+    right: 4%;
+
+    font-size: 1.15rem;
+    letter-spacing: 20px;
+    color: rgba(87, 55, 126, 0.30);
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::after {
+    content: "⋆      ✧       ♡       ✦       ☼       ⋆";
+    position: fixed;
+    bottom: 25px;
+    left: 8%;
+    right: 8%;
+
+    font-size: 1rem;
+    letter-spacing: 22px;
+    color: rgba(190, 91, 157, 0.28);
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* Make the title feel less luxury-brand */
+.hero h1 {
+    transform: rotate(-1deg);
+
+    text-shadow:
+        3px 3px 0 #fff8ef,
+        7px 7px 0 #cdb8f4,
+        10px 10px 0 rgba(238, 158, 210, 0.45);
+}
+
+
+/* Tagline becomes a little scrap of paper */
+.tagline {
+    padding: 7px 18px;
+
+    background: #fff0a9;
+    border: 2px solid #473255;
+
+    box-shadow: 4px 4px 0 #e7a2cd;
+
+    transform: rotate(1.5deg);
+}
+
+
+/* The main form should feel like a QUEST SHEET */
+.quest-form {
+    background: #fff9e9;
+
+    border: 2px solid #443052;
+    border-radius: 8px;
+
+    box-shadow:
+        8px 8px 0 #d4bdf1,
+        13px 13px 0 #f0a8d0,
+        18px 18px 0 rgba(68, 48, 82, 0.10);
+
+    transform: rotate(-0.35deg);
+
+    padding: 44px 38px 38px;
+}
+
+
+/* Sticker at top */
+.quest-form::before {
+    content: "✦ QUEST BOARD ✦";
+
+    top: -18px;
+    left: 28px;
+
+    background: #ff9fcb;
+    color: #3b294a;
+
+    border: 2px solid #3b294a;
+    border-radius: 3px;
+
+    padding: 7px 15px;
+
+    box-shadow: 3px 3px 0 #c9b5ec;
+
+    transform: rotate(-3deg);
+}
+
+
+/* Different little decoration in corner */
+.quest-form::after {
+    content: "★";
+
+    right: -15px;
+    bottom: -18px;
+
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    background: #fff19f;
+
+    border: 2px solid #473255;
+    border-radius: 50%;
+
+    color: #b9639c;
+
+    font-size: 1.3rem;
+
+    transform: rotate(12deg);
+
+    box-shadow: 4px 4px 0 #d8c5f1;
+}
+
+
+/* Questions shouldn't feel like a normal form */
+.question {
+    position: relative;
+
+    margin-bottom: 22px;
+    padding: 17px 16px 20px;
+
+    border: 1.5px dashed rgba(66, 46, 83, 0.38);
+    border-radius: 5px;
+
+    background: rgba(255, 255, 255, 0.45);
+}
+
+
+/* Slight variation to stop everything feeling machine-perfect */
+.question:nth-child(odd) {
+    transform: rotate(0.25deg);
+}
+
+.question:nth-child(even) {
+    transform: rotate(-0.25deg);
+}
+
+
+/* Labels become game/scrapbook headings */
+.question label {
+    display: inline-block;
+
+    margin: 0 0 11px;
+
+    padding: 4px 8px;
+
+    background: #eadbff;
+
+    border: 1px solid #513b61;
+
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+
+    transform: rotate(-1deg);
+
+    box-shadow: 2px 2px 0 rgba(69, 50, 83, 0.15);
+}
+
+
+/* Inputs less corporate */
+select {
+    border-radius: 4px;
+
+    background: #fffdf6;
+
+    border: 2px solid #463352;
+
+    box-shadow:
+        4px 4px 0 #e3d5f4;
+
+    font-weight: 600;
+}
+
+
+/* Main button = game action */
+#findQuest {
+    border-radius: 4px;
+
+    background: #362445;
+
+    box-shadow:
+        6px 6px 0 #f0a0cd,
+        10px 10px 0 #cab7ef;
+
+    transform: rotate(0.3deg);
+}
+
+#findQuest:hover {
+    transform: translate(-2px, -2px) rotate(0.3deg);
+
+    box-shadow:
+        9px 9px 0 #f0a0cd,
+        14px 14px 0 #cab7ef;
+}
+
+
+/* Result should look like a physical quest ticket */
+#questResult {
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(255, 246, 196, 0.96),
+            rgba(255, 246, 196, 0.96)
+        );
+
+    border: 2px dashed #3d2a4b;
+
+    box-shadow:
+        8px 8px 0 #efacd2,
+        13px 13px 0 #cab9ec;
+
+    transform: rotate(0.3deg);
+}
+
+
+/* Big mission title feels poster-ish */
+#questTitle {
+    letter-spacing: -2px;
+
+    text-shadow:
+        3px 3px 0 #fff8e3,
+        5px 5px 0 rgba(206, 177, 231, 0.55);
+}
+
+
+/* Sass looks like a sticky note */
+#questComment {
+    background: #f6d7eb;
+
+    border: 2px solid #69405d;
+    border-left: 6px solid #ce6d9e;
+
+    box-shadow: 4px 4px 0 rgba(93, 58, 83, 0.12);
+
+    transform: rotate(-0.5deg);
+}
+
+
+/* Tags like little ticket stamps */
+#questTags {
+    border-radius: 2px;
+
+    background: #fffaf0;
+
+    border: 1.5px dashed #5d4668;
+
+    transform: rotate(0.5deg);
+}
+
+
+/* Buttons should not feel like SaaS buttons */
+#acceptQuest,
+#rerollQuest {
+    border-radius: 4px;
+}
+
+#acceptQuest {
+    box-shadow: 4px 4px 0 #f0a0cc;
+}
+
+#rerollQuest {
+    box-shadow: 4px 4px 0 #cab8ed;
+}
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.choice {
+    min-height: 68px;
+    padding: 12px 8px;
+
+    background: #fffdf6;
+    color: #3d294b;
+
+    border: 2px solid #493653;
+    border-radius: 4px;
+
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+
+    cursor: pointer;
+
+    box-shadow: 3px 3px 0 #d8c6ee;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+}
+
+.choice span {
+    display: block;
+    margin-top: 4px;
+
+    font-size: 0.68rem;
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+.choice:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #d8c6ee;
+}
+
+.choice.active {
+    background: #f3a3cc;
+    box-shadow: 4px 4px 0 #c8b5eb;
+    transform: rotate(-1deg);
+}
+
+@media (max-width: 650px) {
+    .choice-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.vibe-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+.quest-loading {
+    min-height: 24px;
+    margin: 18px 0 0;
+
+    text-align: center;
+
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+
+    color: #7d4f86;
+
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.quest-loading.show {
+    opacity: 1;
+}
+.choice.active {
+    position: relative;
+    background: #f3a3cc;
+    box-shadow:
+        4px 4px 0 #c8b5eb,
+        7px 7px 0 rgba(63, 42, 78, 0.08);
+
+    transform: rotate(-1deg) translateY(-1px);
+}
+
+.choice.active::after {
+    content: "SELECTED";
+    position: absolute;
+
+    top: -10px;
+    right: 8px;
+
+    padding: 3px 6px;
+
+    background: #fff0a8;
+    border: 1px solid #493653;
+
+    font-size: 0.55rem;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+
+    transform: rotate(4deg);
+
+    box-shadow: 2px 2px 0 #d6c1ef;
+}
+/* Quest reveal animation */
+#questResult {
+    animation: questReveal 0.55s ease-out;
+}
+
+@keyframes questReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) rotate(-1deg) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+}
+#completeQuest {
+    width: 100%;
+    margin-top: 12px;
+    padding: 15px 18px;
+
+    background: #f3a3cc;
+    color: #382649;
+
+    border: 2px solid #382649;
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    box-shadow: 4px 4px 0 #c8b5eb;
+
+    cursor: pointer;
+}
+/* =========================================
+   QUEST COMPLETE / ACHIEVEMENT SCREEN
+   ========================================= */
+
+#questComplete {
+    position: relative;
+
+    width: 100%;
+    margin-top: 42px;
+    padding: 38px;
+
+    background: #fff2bf;
+
+    border: 2px dashed #3d2a4b;
+    border-radius: 5px;
+
+    box-shadow:
+        8px 8px 0 #efacd2,
+        13px 13px 0 #cab9ec;
+
+    animation: questReveal 0.55s ease-out;
+}
+
+
+/* Achievement label */
+#questComplete .unlock-label {
+    margin: 0 0 16px;
+
+    color: #a34f82;
+
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+
+/* Achievement title */
+#achievementTitle {
+    margin: 0 0 18px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    line-height: 0.95;
+    letter-spacing: -2px;
+
+    color: #342442;
+
+    text-shadow:
+        3px 3px 0 #fff8de,
+        6px 6px 0 #d8c3ef;
+}
+
+
+/* Sassy achievement description */
+#achievementComment {
+    margin: 0 0 34px;
+    padding: 14px 18px;
+
+    background: #f4d2e7;
+
+    border: 2px solid #67405e;
+    border-left: 6px solid #d36da3;
+
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.5;
+
+    box-shadow: 4px 4px 0 rgba(74, 48, 84, 0.12);
+}
+
+
+/* Feedback heading */
+.feedback-label {
+    margin: 0 0 14px;
+
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 1.6px;
+
+    color: #563863;
+}
+
+
+/* Feedback buttons */
+.feedback-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.feedback-options button {
+    min-height: 72px;
+    padding: 14px;
+
+    background: #fffaf0;
+    color: #3c294a;
+
+    border: 2px solid #493653;
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+
+    box-shadow: 4px 4px 0 #d2c0eb;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+}
+
+.feedback-options button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #d2c0eb;
+}
+
+.feedback-options button:nth-child(1):hover {
+    background: #f2a1cb;
+}
+
+.feedback-options button:nth-child(2):hover {
+    background: #f5c8de;
+}
+
+.feedback-options button:nth-child(3):hover {
+    background: #efe4f7;
+}
+
+.feedback-options button:nth-child(4):hover {
+    background: #ded5eb;
+}
+
+
+@media (max-width: 600px) {
+    #questComplete {
+        padding: 26px 20px;
+    }
+
+    .feedback-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+.feedback-options button.selected-feedback {
+    background: #f3a3cc;
+    transform: rotate(-1deg);
+    box-shadow: 5px 5px 0 #c8b5eb;
+}
+#feedbackConfirmation {
+    margin-top: 28px;
+    padding: 20px;
+
+    background: #f6d7eb;
+    border: 2px solid #5b3e68;
+
+    box-shadow:
+        5px 5px 0 #d5c2ee;
+
+    transform: rotate(-0.3deg);
+}
+
+.confirmation-title {
+    margin: 0 0 8px;
+
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+
+    color: #3f2b4c;
+}
+
+.confirmation-text {
+    margin: 0 0 18px;
+
+    font-family: Georgia, serif;
+    font-style: italic;
+
+    color: #4b3656;
+}
+
+#saveQuest {
+    width: 100%;
+    padding: 15px 18px;
+
+    background: #3a2748;
+    color: #fffaf4;
+
+    border: 2px solid #3a2748;
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow:
+        5px 5px 0 #ef9fcb,
+        8px 8px 0 #cbb8ed;
+}
+
+#saveQuest:hover {
+    transform: translate(-2px, -2px);
+
+    box-shadow:
+        7px 7px 0 #ef9fcb,
+        11px 11px 0 #cbb8ed;
+}

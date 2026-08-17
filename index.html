@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SideQuest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="quest-app">
+
+        <header class="hero">
+            <p class="eyebrow">WELCOME, WANDERER</p>
+            <h1>SideQuest</h1>
+            <p class="tagline">do it for the plot.</p>
+        </header>
+
+        <section class="quest-form">
+
+           <div class="question">
+    <label>✦ Who's joining the quest?</label>
+
+    <div class="choice-grid" data-select="people">
+        <button type="button" class="choice active" data-value="solo">
+            JUST ME
+        </button>
+
+        <button type="button" class="choice" data-value="two">
+            ME + 1
+        </button>
+
+        <button type="button" class="choice" data-value="small-group">
+            THE CREW
+            <span>3–5</span>
+        </button>
+
+        <button type="button" class="choice" data-value="large-group">
+            WHOLE GANG
+            <span>6+</span>
+        </button>
+    </div>
+
+    <input type="hidden" id="people" value="solo">
+</div>
+
+            <div class="question">
+    <label>✦ Where's this happening?</label>
+
+    <div class="choice-grid" data-select="setting">
+        <button type="button" class="choice active" data-value="home">HOME BASE</button>
+        <button type="button" class="choice" data-value="out">TAKE ME OUTSIDE</button>
+        <button type="button" class="choice" data-value="either">SURPRISE ME</button>
+    </div>
+
+    <input type="hidden" id="setting" value="home">
+</div>
+
+            <div class="question">
+    <label>✦ What's the financial situation?</label>
+
+    <div class="choice-grid" data-select="budget">
+        <button type="button" class="choice active" data-value="free">
+            ABSOLUTELY $0
+        </button>
+
+        <button type="button" class="choice" data-value="low">
+            I CAN SPARE $20
+        </button>
+
+        <button type="button" class="choice" data-value="flexible">
+            DON'T WORRY ABOUT IT
+        </button>
+    </div>
+
+    <input type="hidden" id="budget" value="free">
+</div>
+
+            <div class="question">
+    <label>✦ How much of your day are we stealing?</label>
+
+    <div class="choice-grid" data-select="time">
+        <button type="button" class="choice active" data-value="short">
+            LESS THAN AN HOUR
+        </button>
+
+        <button type="button" class="choice" data-value="medium">
+            1–3 HOURS
+        </button>
+
+        <button type="button" class="choice" data-value="long">
+            I HAVE NOWHERE TO BE
+        </button>
+    </div>
+
+    <input type="hidden" id="time" value="short">
+</div>
+
+            <div class="question">
+    <label>✦ Choose your chaos.</label>
+
+    <div class="choice-grid vibe-grid" data-select="vibe">
+        <button type="button" class="choice active" data-value="chaotic">
+            CHAOTIC
+        </button>
+
+        <button type="button" class="choice" data-value="creative">
+            CREATIVE
+        </button>
+
+        <button type="button" class="choice" data-value="adventure">
+            ADVENTURE
+        </button>
+
+        <button type="button" class="choice" data-value="chill">
+            CHILL
+        </button>
+
+        <button type="button" class="choice" data-value="social">
+            SOCIAL
+        </button>
+
+        <button type="button" class="choice" data-value="surprise">
+            SURPRISE ME
+        </button>
+    </div>
+
+    <input type="hidden" id="vibe" value="chaotic">
+</div>
+
+            <button id="findQuest">UNLOCK MY SIDEQUEST →</button>
+            <p id="questLoading" class="quest-loading"></p>
+
+        </section>
+
+
+        <section id="questResult" style="display: none;">
+
+            <p class="unlock-label">✦ SIDEQUEST UNLOCKED ✦</p>
+
+            <h2 id="questTitle"></h2>
+
+            <p class="mission-label">YOUR MISSION</p>
+            <p id="questDescription"></p>
+
+            <p class="sidequest-label">SIDEQUEST SAYS:</p>
+            <p id="questComment"></p>
+
+            <p id="questTags"></p>
+
+            <div class="quest-actions">
+                <button id="acceptQuest">ACCEPT QUEST →</button>
+                <button id="rerollQuest">absolutely not. reroll.</button>
+            </div>
+            <button id="completeQuest" style="display: none;">
+    I DID THE THING →
+</button>
+
+        </section>
+        <section id="questComplete" style="display: none;">
+
+    <p class="unlock-label">✦ ACHIEVEMENT UNLOCKED ✦</p>
+
+    <h2 id="achievementTitle">CHARACTER DEVELOPMENT</h2>
+
+    <p id="achievementComment">
+        Against all odds, you actually did the thing.
+    </p>
+
+    <p class="feedback-label">HOW DID IT GO?</p>
+
+   <div class="feedback-options">
+    <button type="button" data-feedback="worth-it">
+        THAT WAS SO WORTH IT
+    </button>
+
+    <button type="button" data-feedback="not-terrible">
+        SURPRISINGLY NOT TERRIBLE
+    </button>
+
+    <button type="button" data-feedback="it-happened">
+        WELL... IT HAPPENED
+    </button>
+
+    <button type="button" data-feedback="never-again">
+        NEVER SPEAK OF THIS AGAIN
+    </button>
+</div>
+<div id="feedbackConfirmation" style="display: none;">
+    <p class="confirmation-title">NOTED. ADDED TO THE LORE.</p>
+    <p class="confirmation-text">
+        SideQuest will remember this for next time.
+    </p>
+
+    <button type="button" id="saveQuest">
+        SAVE TO QUEST LOG →
+    </button>
+</div>
+</section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
